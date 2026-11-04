@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img">
+<title>사용자 변경과 Snapshot 삭제</title>
+<rect width="880" height="300" rx="16" fill="#f6f8fc"/>
+<g font-family="Arial, Malgun Gothic, sans-serif" fill="#19324d">
+<text x="32" y="43" font-size="23" font-weight="700">사용자 변경과 Snapshot 삭제</text>
+<text x="32" y="90" font-size="15" font-weight="700">기본 경로</text>
+<rect x="32" y="100" width="258" height="57" rx="9" fill="#eaf2ff" stroke="#bfd3ee"/><text x="161" y="134" text-anchor="middle" font-size="15" font-weight="700">SCIM 변경 요청</text><text x="300" y="134" text-anchor="middle" fill="#527091">→</text>
+<rect x="311" y="100" width="258" height="57" rx="9" fill="#eaf2ff" stroke="#bfd3ee"/><text x="440" y="134" text-anchor="middle" font-size="15" font-weight="700">User DB와 Outbox 기록</text><text x="579" y="134" text-anchor="middle" fill="#527091">→</text>
+<rect x="590" y="100" width="258" height="57" rx="9" fill="#eaf2ff" stroke="#bfd3ee"/><text x="719" y="134" text-anchor="middle" font-size="15" font-weight="700">커밋 후 Redis 삭제</text>
+<text x="32" y="194" font-size="15" font-weight="700">복구 경로</text>
+<rect x="32" y="204" width="258" height="57" rx="9" fill="#fff6f2" stroke="#efc4b6"/><text x="161" y="238" text-anchor="middle" font-size="15" font-weight="700">삭제 실패</text><text x="300" y="238" text-anchor="middle" fill="#527091">→</text>
+<rect x="311" y="204" width="258" height="57" rx="9" fill="#fff6f2" stroke="#efc4b6"/><text x="440" y="238" text-anchor="middle" font-size="15" font-weight="700">Outbox 스케줄러 재처리</text><text x="579" y="238" text-anchor="middle" fill="#527091">→</text>
+<rect x="590" y="204" width="258" height="57" rx="9" fill="#fff6f2" stroke="#efc4b6"/><text x="719" y="238" text-anchor="middle" font-size="15" font-weight="700">삭제 후 완료 기록</text>
+</g></svg>
