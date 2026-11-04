@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="591" viewBox="0 0 1000 591" role="img">
+<title>요청과 응답의 시간 순서</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect width="1000" height="591" rx="22" fill="#f8fafc"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#172033">
+<text x="30" y="42" font-size="23" font-weight="700">요청과 응답의 시간 순서</text>
+<rect x="13" y="62" width="162" height="42" rx="9" fill="#eef2ff" stroke="#cbd5e1"/><text x="94" y="88" text-anchor="middle" font-size="17" font-weight="700">인사 시스템</text><path d="M94 104V571" stroke="#b8c6d8" stroke-dasharray="5 5"/>
+<rect x="216" y="62" width="162" height="42" rx="9" fill="#eaf2ff" stroke="#cbd5e1"/><text x="297" y="88" text-anchor="middle" font-size="17" font-weight="700">Gateway</text><path d="M297 104V571" stroke="#b8c6d8" stroke-dasharray="5 5"/>
+<rect x="419" y="62" width="162" height="42" rx="9" fill="#edfaf2" stroke="#cbd5e1"/><text x="500" y="88" text-anchor="middle" font-size="17" font-weight="700">User Service</text><path d="M500 104V571" stroke="#b8c6d8" stroke-dasharray="5 5"/>
+<rect x="622" y="62" width="162" height="42" rx="9" fill="#fff6f2" stroke="#cbd5e1"/><text x="703" y="88" text-anchor="middle" font-size="17" font-weight="700">PostgreSQL</text><path d="M703 104V571" stroke="#b8c6d8" stroke-dasharray="5 5"/>
+<rect x="825" y="62" width="162" height="42" rx="9" fill="#eaf2ff" stroke="#cbd5e1"/><text x="906" y="88" text-anchor="middle" font-size="17" font-weight="700">Redis</text><path d="M906 104V571" stroke="#b8c6d8" stroke-dasharray="5 5"/>
+<rect x="97" y="123" width="197" height="20" fill="#f8fafc"/><text x="195.5" y="138" text-anchor="middle" font-size="13" font-weight="600">SCIM 요청 + Bearer JWT</text><path d="M94 143H297" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="300" y="172" width="197" height="20" fill="#f8fafc"/><text x="398.5" y="187" text-anchor="middle" font-size="13" font-weight="600">클라이언트 검증 후 SCIM 전달</text><path d="M297 192H500" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="503" y="221" width="197" height="20" fill="#f8fafc"/><text x="601.5" y="236" text-anchor="middle" font-size="13" font-weight="600">사용자 변경 + Outbox INSERT</text><path d="M500 241H703" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="503" y="270" width="197" height="20" fill="#f8fafc"/><text x="601.5" y="285" text-anchor="middle" font-size="13" font-weight="600">같은 트랜잭션 커밋</text><path d="M703 290H500" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<rect x="503" y="319" width="400" height="20" fill="#f8fafc"/><text x="703" y="334" text-anchor="middle" font-size="15" font-weight="600">AFTER_COMMIT: 이전 Snapshot DEL</text><path d="M500 339H906" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="503" y="368" width="400" height="20" fill="#f8fafc"/><text x="703" y="383" text-anchor="middle" font-size="15" font-weight="600">삭제 성공 / Redis 오류</text><path d="M906 388H500" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<rect x="503" y="417" width="197" height="20" fill="#f8fafc"/><text x="601.5" y="432" text-anchor="middle" font-size="13" font-weight="600">성공 → DONE / 실패 → 재처리 대상</text><path d="M500 437H703" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tip)"/>
+<rect x="503" y="466" width="197" height="20" fill="#f8fafc"/><text x="601.5" y="481" text-anchor="middle" font-size="13" font-weight="600">스케줄러: 잠긴 행을 건너뛰고 작업 선점</text><path d="M703 486H500" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#tip)"/>
+<rect x="503" y="515" width="400" height="20" fill="#f8fafc"/><text x="703" y="530" text-anchor="middle" font-size="15" font-weight="600">실패한 삭제 재시도</text><path d="M500 535H906" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#tip)"/>
+</g></svg>
