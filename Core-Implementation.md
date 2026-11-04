@@ -1,35 +1,29 @@
 [![프로젝트 README](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/back.svg)](https://github.com/BBD-AES/user)
 
-# 사용자 변경과 권한 반영
+# User Service 핵심 구현
 
 [![문서 홈](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/home.svg)](https://github.com/BBD-AES/user/wiki/Home) [![아키텍처](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/architecture.svg)](https://github.com/BBD-AES/user/wiki/Architecture) ![핵심 구현](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/core-selected.svg)
 
-인사 정보가 바뀌어도 Redis에 이전 Snapshot이 남아 있으면 업무 서비스가 과거 역할로 접근을 판단할 수 있습니다.
+<br>
 
-**구현 사례 바로가기**
+![요청 처리 흐름](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/erp-flow.svg)
 
-[![첫 번째 구현 사례](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/case-1.svg)](#캐시-삭제와-실패-복구) [![두 번째 구현 사례](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/case-2.svg)](#실패-복구)
+<br>
+
+## SCIM 사용자 프로비저닝
+
+인사 시스템은 Gateway의 `/user/scim/**` 경로로 요청합니다. User Service는 `/scim/v2/Users`에서 사용자 목록과 상세를 조회하고, POST로 계정을 생성하며, PATCH로 속성을 변경합니다. DELETE 요청은 계정 비활성화에 사용합니다.
 
 <br><br>
 
-![핵심 구현 처리 흐름](https://raw.githubusercontent.com/wiki/BBD-AES/user/assets/flow.svg)
+## 커밋 이후 캐시 삭제
 
-<br>
-
-## 캐시 삭제와 실패 복구
-
-사용자 변경과 삭제 작업을 같은 DB 트랜잭션에 기록합니다. 커밋 직후 Snapshot을 삭제하고, 작업이 남으면 스케줄러가 다시 처리합니다. 여러 스케줄러가 동시에 실행될 때 PostgreSQL의 `FOR UPDATE SKIP LOCKED`로 다른 트랜잭션이 잡은 작업 행을 건너뜁니다.
-
-## 실패 복구
-
-Redis 삭제가 성공한 뒤 DB에 완료 상태를 저장하지 못하면 작업이 다시 실행될 수 있습니다. 동일 키에 대한 삭제를 반복해도 오류로 취급하지 않으므로 완료 상태를 다시 기록할 수 있습니다.
-
-<br>
+사용자 정보 변경과 Snapshot 삭제 작업을 같은 DB 트랜잭션에 기록합니다. 커밋 이후 Redis의 이전 Snapshot을 삭제합니다. 실패하거나 완료되지 않은 작업은 스케줄러가 가져가며, PostgreSQL의 `FOR UPDATE SKIP LOCKED`로 다른 스케줄러가 잡은 행을 건너뜁니다.
 
 > [!NOTE]
-> **운영 조건**
->
-> 삭제가 성공하면 다음 조회는 원본 정보를 읽어 Snapshot을 채웁니다. 삭제가 지연되는 동안에는 이전 Snapshot이 남아 있을 수 있습니다.
+> Redis 삭제 뒤 DB 완료 기록에 실패해도 동일 키의 삭제를 재실행할 수 있습니다. 삭제가 지연되는 동안에는 이전 Snapshot이 남을 수 있습니다.
+
+<br>
 
 ---
 

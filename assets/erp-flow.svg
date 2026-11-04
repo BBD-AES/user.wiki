@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="494" viewBox="0 0 896 494" role="img">
+<title>User Service 요청 처리 구조</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526780"/></marker></defs>
+<rect x="1" y="1" width="894" height="492" rx="12" fill="#f6f8fc" stroke="#d6e0eb"/>
+<g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#19324d">
+<text x="28" y="42" font-size="23" font-weight="700">User Service 요청 처리 구조</text>
+<text x="28" y="84" font-size="17" font-weight="700">01. 계정 프로비저닝</text>
+<rect x="28" y="103" width="185" height="64" rx="9" fill="#edf5ff" stroke="#b9d5f4"/>
+<text x="120" y="129" text-anchor="middle" font-size="15" font-weight="700">외부 인사 시스템</text>
+<text x="120" y="149" text-anchor="middle" font-size="11" fill="#526780">생성 / 변경 / 비활성화</text>
+<path d="M218 135h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="245" y="103" width="185" height="64" rx="9" fill="#edf5ff" stroke="#b9d5f4"/>
+<text x="337" y="129" text-anchor="middle" font-size="15" font-weight="700">Gateway SCIM 경로</text>
+<text x="337" y="149" text-anchor="middle" font-size="11" fill="#526780">JWT와 호출 클라이언트 확인</text>
+<path d="M435 135h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="462" y="103" width="185" height="64" rx="9" fill="#edf5ff" stroke="#b9d5f4"/>
+<text x="554" y="129" text-anchor="middle" font-size="15" font-weight="700">User Service</text>
+<text x="554" y="149" text-anchor="middle" font-size="11" fill="#526780">SCIM Users 요청 처리</text>
+<path d="M652 135h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="679" y="103" width="185" height="64" rx="9" fill="#edf5ff" stroke="#b9d5f4"/>
+<text x="771" y="129" text-anchor="middle" font-size="15" font-weight="700">User DB</text>
+<text x="771" y="149" text-anchor="middle" font-size="11" fill="#526780">사용자 정보와 삭제 작업 저장</text>
+<text x="28" y="217" font-size="17" font-weight="700">02. 기존 권한 무효화</text>
+<rect x="28" y="236" width="185" height="64" rx="9" fill="#fff6f2" stroke="#efc4b6"/>
+<text x="120" y="262" text-anchor="middle" font-size="15" font-weight="700">DB 커밋</text>
+<text x="120" y="282" text-anchor="middle" font-size="11" fill="#526780">사용자 변경 확정</text>
+<path d="M218 268h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="245" y="236" width="185" height="64" rx="9" fill="#fff6f2" stroke="#efc4b6"/>
+<text x="337" y="262" text-anchor="middle" font-size="15" font-weight="700">Redis DEL</text>
+<text x="337" y="282" text-anchor="middle" font-size="11" fill="#526780">이전 Snapshot 제거</text>
+<path d="M435 268h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="462" y="236" width="185" height="64" rx="9" fill="#fff6f2" stroke="#efc4b6"/>
+<text x="554" y="262" text-anchor="middle" font-size="15" font-weight="700">실패한 삭제</text>
+<text x="554" y="282" text-anchor="middle" font-size="11" fill="#526780">작업을 DB에 보관</text>
+<path d="M652 268h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="679" y="236" width="185" height="64" rx="9" fill="#fff6f2" stroke="#efc4b6"/>
+<text x="771" y="262" text-anchor="middle" font-size="15" font-weight="700">Outbox 스케줄러</text>
+<text x="771" y="282" text-anchor="middle" font-size="11" fill="#526780">남은 작업 다시 처리</text>
+<text x="28" y="350" font-size="17" font-weight="700">03. 변경된 권한 조회</text>
+<rect x="28" y="369" width="185" height="64" rx="9" fill="#edfaf2" stroke="#a8d6bc"/>
+<text x="120" y="395" text-anchor="middle" font-size="15" font-weight="700">업무 서비스</text>
+<text x="120" y="415" text-anchor="middle" font-size="11" fill="#526780">경량 프레임워크에서 조회</text>
+<path d="M218 401h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="245" y="369" width="185" height="64" rx="9" fill="#edfaf2" stroke="#a8d6bc"/>
+<text x="337" y="395" text-anchor="middle" font-size="15" font-weight="700">Redis 미스</text>
+<text x="337" y="415" text-anchor="middle" font-size="11" fill="#526780">삭제된 키 조회</text>
+<path d="M435 401h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="462" y="369" width="185" height="64" rx="9" fill="#edfaf2" stroke="#a8d6bc"/>
+<text x="554" y="395" text-anchor="middle" font-size="15" font-weight="700">User Service</text>
+<text x="554" y="415" text-anchor="middle" font-size="11" fill="#526780">User DB의 최신 정보 반환</text>
+<path d="M652 401h21" stroke="#526780" marker-end="url(#arrow)"/>
+<rect x="679" y="369" width="185" height="64" rx="9" fill="#edfaf2" stroke="#a8d6bc"/>
+<text x="771" y="395" text-anchor="middle" font-size="15" font-weight="700">Redis 재저장</text>
+<text x="771" y="415" text-anchor="middle" font-size="11" fill="#526780">다음 요청부터 재사용</text>
+</g></svg>
